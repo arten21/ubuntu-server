@@ -1,0 +1,16 @@
+name: Ubuntu Server
+
+on:
+  workflow_dispatch:
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - name: System information
+        run: |
+          lscpu
+          free -h
+          df -h
+          whoami
+          uptime
