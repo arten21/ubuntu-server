@@ -1,16 +1,18 @@
-name: Ubuntu Server
+name: Ubuntu SSH Debug
 
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  server:
+  debug:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     steps:
-      - name: System information
-        run: |
-          lscpu
-          free -h
-          df -h
-          whoami
-          uptime
+      - name: SSH Connection
+        uses: mxschmitt/action-tmate@v3
+        with:
+          limit-access-to-actor: true
